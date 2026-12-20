@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جامعة المدينة الإسلامية العالمية | Al-Madina</title>
+<style>
+:root{--green:#0b5b43;--deep:#073d30;--gold:#c9a44c;--cream:#f7f5ef;--ink:#24312c}
+*{box-sizing:border-box} body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.8}
+header{background:linear-gradient(130deg,var(--deep),var(--green));color:#fff;padding:18px 6%;border-bottom:4px solid var(--gold)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{font-size:1.15rem;font-weight:bold}.brand small{display:block;color:#e7d7aa;font-size:.8rem;font-weight:normal}
+.languages{display:flex;gap:7px}.languages button{border:1px solid #d8c48b;background:transparent;color:white;padding:7px 12px;border-radius:20px;cursor:pointer}
+.languages button.active,.languages button:hover{background:var(--gold);color:#14251d}
+nav{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px}nav a{color:#fff;text-decoration:none;font-size:.95rem}nav a:hover{color:#f0d58c}
+.hero{padding:70px 7%;text-align:center;color:white;background:linear-gradient(120deg,rgba(5,55,40,.96),rgba(11,91,67,.88)),radial-gradient(circle at top left,#c9a44c,transparent 40%)}
+.hero .mark{font-size:2.6rem;color:#f0d58c}.hero h1{font-size:clamp(1.7rem,4vw,3rem);margin:8px 0}.hero p{max-width:760px;margin:10px auto 22px}
+.btn{display:inline-block;background:var(--gold);color:#14251d;padding:10px 22px;border-radius:24px;text-decoration:none;font-weight:bold}
+.wrap{max-width:1100px;margin:auto;padding:42px 6%}.section-title{text-align:center;color:var(--green);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
+.card{background:#fff;border:1px solid #e6e1d4;border-radius:14px;padding:20px;box-shadow:0 5px 18px #173b2810}
+.card h3{color:var(--green);margin-top:0}.icon{font-size:1.7rem;color:var(--gold)}
+.note{background:#fff8e6;border-right:4px solid var(--gold);padding:15px;border-radius:8px}
+footer{background:var(--deep);color:#fff;text-align:center;padding:25px 6%}footer small{color:#d9dfdb}
+a{color:var(--green)} .muted{color:#64736b}
+@media(max-width:600px){nav{gap:10px}.hero{padding:48px 6%}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="brand">المدینه <small>AL-MADINA INTERNATIONAL ISLAMIC UNIVERSITY</small></div>
+  <div class="languages" aria-label="Choose language">
+   <button class="active" onclick="setLang('ps')">پښتو</button>
+   <button onclick="setLang('ar')">العربية</button>
+   <button onclick="setLang('fa')">فارسی</button>
+  </div>
+ </div>
+ <nav id="nav"></nav>
+</header>
+<main>
+ <section class="hero">
+  <div class="mark">۞</div>
+  <h1 id="heroTitle"></h1>
+  <p id="heroText"></p>
+  <a class="btn" href="#faculties" id="heroButton"></a>
+ </section>
+ <section class="wrap" id="about">
+  <h2 class="section-title" id="aboutTitle"></h2>
+  <p id="aboutText"></p>
+  <p class="note" id="notice"></p>
+ </section>
+ <section class="wrap" id="faculties">
+  <h2 class="section-title" id="facTitle"></h2>
+  <div class="grid" id="facultyGrid"></div>
+ </section>
+ <section class="wrap" id="study">
+  <h2 class="section-title" id="studyTitle"></h2>
+  <div class="grid" id="studyGrid"></div>
+ </section>
+ <section class="wrap" id="register">
+  <h2 class="section-title" id="regTitle"></h2>
+  <div class="card"><p id="regText"></p><p class="muted" id="regNote"></p></div>
+ </section>
+ <section class="wrap" id="contact">
+  <h2 class="section-title" id="contactTitle"></h2>
+  <div class="card"><p id="contactText"></p><p class="muted" id="contactNote"></p></div>
+ </section>
+</main>
+<footer><strong>AL-MADINA INTERNATIONAL ISLAMIC UNIVERSITY</strong><br><span id="motto"></span><br><small id="footerNote"></small></footer>
+<script>
+const data={
+ps:{dir:"rtl",nav:["کورپاڼه","د جامعې په اړه","پوهنځي","زده‌کړې","نوم‌لیکنه","اړیکې"],hero:"د علم، ایمان او اخلاقو په رڼا کې",heroText:"د اسلامي زده‌کړو لپاره یو انلاین تعلیمي نوښت؛ د قرآن، حدیث، فقهې، عقیدې او عربي ژبې زده‌کړې.",heroButton:"پوهنځي وګورئ",aboutTitle:"د جامعې په اړه",aboutText:"المدینه د انلاین اسلامي زده‌کړو د برابرولو په موخه طرحه شوې تعلیمي پروژه ده. زموږ موخه د باکیفیته تدریس، منظمې ارزونې او ښه علمي اخلاقو ملاتړ دی.",notice:"مهم وضاحت: دا ویب‌پاڼه د یوې نوې تعلیمي پروژې معرفي ده. تر رسمي قانوني ثبت او اړوندې اجازې مخکې، دا اداره باید ځان د رسمي یا اعتبارلرونکې پوهنتون په توګه معرفي نه کړي. سندونه به یوازې د داخلي کورس د بشپړېدو سندونه وي، نه رسمي تحصیلي اسناد.",facTitle:"پوهنځي او څانګې",faculties:[["📖","قرآن کریم او تجوید","د تلاوت، حفظ او تجوید بنسټیزې زده‌کړې."],["📚","حدیث او فقه","د حدیثو پېژندنه او د فقهې بنسټیز درسونه."],["☪","عقیده او اسلامي تاریخ","د اسلامي عقیدې او تاریخ منظمې زده‌کړې."],["✒","عربي ژبه","د عربي لوستل، لیکل، خبرې او ګرامر."]],studyTitle:"د زده‌کړو تګلاره",study:[["ژبې","عربي، پښتو او فارسي."],["ارزونه","د درسونو بیاکتنه، پوښتنې او ازموینې."],["استادان","د وړتیاوو او اسنادو له ارزونې وروسته د استادانو ټاکنه."]],regTitle:"د زده‌کوونکو نوم‌لیکنه",regText:"د نوم‌لیکنې فورمه به د معلوماتو د محرمیت او خوندي ساتنې د اصولو له برابرېدو وروسته فعاله شي. د پیل په پړاو کې د نوم‌لیکنې د شرایطو او وخت په اړه له ادارې سره اړیکه ونیسئ.",regNote:"اوس مهال دا پاڼه معلوماتي نمونه ده؛ دلته معلومات نه ثبتېږي او فورمه لا فعاله نه ده.",contactTitle:"اړیکې",contactText:"مرکزي دفتر: کندهار، افغانستان",contactNote:"رسمي برېښنالیک، ټیلیفون او پته به د ادارې له خوا تر تایید وروسته دلته ولیکل شي.",motto:"علم، ایمان او اخلاق",footerNote:"د تعلیمي پروژې لومړنۍ ویب‌پاڼه"},
+ar:{dir:"rtl",nav:["الرئيسية","عن الجامعة","الكليات","الدراسة","التسجيل","اتصل بنا"],hero:"في نور العلم والإيمان والأخلاق",heroText:"مبادرة تعليمية عبر الإنترنت لدراسة القرآن والحديث والفقه والعقيدة واللغة العربية.",heroButton:"استعراض الكليات",aboutTitle:"عن الجامعة",aboutText:"المدينة مشروع تعليمي مقترح يهدف إلى توفير التعليم الإسلامي عبر الإنترنت، مع التركيز على جودة التدريس والتقييم المنظم والأخلاق العلمية.",notice:"تنبيه مهم: هذه الصفحة تعريف بمشروع تعليمي جديد. قبل التسجيل القانوني والحصول على التصاريح اللازمة، لا ينبغي تقديم المؤسسة على أنها جامعة رسمية أو معتمدة. الشهادات ستكون شهادات داخلية لإتمام الدورات وليست مؤهلات أكاديمية رسمية.",facTitle:"الكليات والأقسام",faculties:[["📖","القرآن الكريم والتجويد","تعلم التلاوة والحفظ وأحكام التجويد."],["📚","الحديث والفقه","مبادئ الحديث والدروس الأساسية في الفقه."],["☪","العقيدة والتاريخ الإسلامي","دراسة منظمة للعقيدة والتاريخ الإسلامي."],["✒","اللغة العربية","القراءة والكتابة والمحادثة والقواعد."]],studyTitle:"نظام الدراسة",study:[["اللغات","العربية والبشتوية والفارسية."],["التقييم","مراجعة الدروس والأسئلة والاختبارات."],["المعلمون","اختيار المعلمين بعد التحقق من المؤهلات والخبرات."]],regTitle:"تسجيل الطلاب",regText:"سيتم تفعيل استمارة التسجيل بعد إعداد إجراءات خصوصية المعلومات وحمايتها. يرجى التواصل مع الإدارة لمعرفة شروط ومواعيد التسجيل.",regNote:"هذه نسخة تعريفية فقط؛ لا تحفظ هذه الصفحة أي بيانات ولا تعمل فيها استمارة التسجيل بعد.",contactTitle:"اتصل بنا",contactText:"المكتب الرئيسي: قندهار، أفغانستان",contactNote:"ستضاف عناوين البريد والهاتف وبيانات الاتصال بعد اعتمادها من الإدارة.",motto:"العلم والإيمان والأخلاق",footerNote:"النسخة الأولى من موقع المشروع التعليمي"},
+fa:{dir:"rtl",nav:["صفحه اصلی","درباره دانشگاه","دانشکده‌ها","آموزش","ثبت‌نام","تماس با ما"],hero:"در پرتو دانش، ایمان و اخلاق",heroText:"یک ابتکار آموزشی آنلاین برای آموزش قرآن، حدیث، فقه، عقیده و زبان عربی.",heroButton:"مشاهده دانشکده‌ها",aboutTitle:"درباره مجموعه",aboutText:"المدینه یک طرح آموزشی پیشنهادی برای فراهم‌کردن آموزش اسلامی به‌صورت آنلاین است که بر کیفیت تدریس، ارزیابی منظم و اخلاق علمی تمرکز دارد.",notice:"توضیح مهم: این صفحه معرفی یک پروژه آموزشی جدید است. پیش از ثبت قانونی و دریافت مجوزهای لازم، نباید این نهاد به‌عنوان دانشگاه رسمی یا دارای اعتبار معرفی شود. گواهی‌ها فقط گواهی داخلی پایان دوره خواهند بود، نه مدارک رسمی تحصیلی.",facTitle:"دانشکده‌ها و بخش‌ها",faculties:[["📖","قرآن کریم و تجوید","آموزش تلاوت، حفظ و قواعد تجوید."],["📚","حدیث و فقه","آشنایی با حدیث و درس‌های پایه فقه."],["☪","عقیده و تاریخ اسلام","آموزش منظم عقیده و تاریخ اسلامی."],["✒","زبان عربی","خواندن، نوشتن، مکالمه و دستور زبان عربی."]],studyTitle:"روش آموزش",study:[["زبان‌ها","عربی، پشتو و فارسی."],["ارزیابی","مرور درس‌ها، پرسش و آزمون."],["استادان","انتخاب استادان پس از بررسی صلاحیت و سوابق."]],regTitle:"ثبت‌نام دانشجویان",regText:"فرم ثبت‌نام پس از آماده‌شدن اصول حفظ حریم خصوصی و حفاظت از اطلاعات فعال خواهد شد. برای آگاهی از شرایط و زمان ثبت‌نام با اداره تماس بگیرید.",regNote:"این صفحه فعلاً نمونهٔ اطلاع‌رسانی است؛ اطلاعاتی ذخیره نمی‌کند و فرم ثبت‌نام هنوز فعال نیست.",contactTitle:"تماس با ما",contactText:"دفتر مرکزی: قندهار، افغانستان",contactNote:"ایمیل، شماره تلفن و نشانی رسمی پس از تأیید اداره در این بخش افزوده می‌شود.",motto:"دانش، ایمان و اخلاق",footerNote:"نسخهٔ نخست وب‌سایت پروژه آموزشی"}
+};
+function setLang(lang){
+ const d=data[lang];document.documentElement.lang=lang;document.documentElement.dir=d.dir;
+ document.querySelectorAll(".languages button").forEach(b=>b.classList.toggle("active",b.textContent==={ps:"پښتو",ar:"العربية",fa:"فارسی"}[lang]));
+ document.getElementById("nav").innerHTML=d.nav.map((n,i)=>`<a href="${["#","#about","#faculties","#study","#register","#contact"][i]}">${n}</a>`).join("");
+ for(const [id,key] of [["heroTitle","hero"],["heroText","heroText"],["heroButton","heroButton"],["aboutTitle","aboutTitle"],["aboutText","aboutText"],["notice","notice"],["facTitle","facTitle"],["studyTitle","studyTitle"],["regTitle","regTitle"],["regText","regText"],["regNote","regNote"],["contactTitle","contactTitle"],["contactText","contactText"],["contactNote","contactNote"],["motto","motto"],["footerNote","footerNote"]])document.getElementById(id).textContent=d[key];
+ document.getElementById("facultyGrid").innerHTML=d.faculties.map(x=>`<article class="card"><div class="icon">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></article>`).join("");
+ document.getElementById("studyGrid").innerHTML=d.study.map(x=>`<article class="card"><h3>${x[0]}</h3><p>${x[1]}</p></article>`).join("");
+}
+setLang("ps");
+</script>
+</body>
+</html>
