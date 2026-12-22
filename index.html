@@ -2,198 +2,300 @@
 <html lang="ps" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="جامعة المدينة الإسلامية العالمية">
-<title>المدینه نړیواله اسلامي پوهنتون</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="المدینه نړیوال اسلامي پوهنتون">
+<title>المدینه نړیوال اسلامي پوهنتون</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4f8f5;color:#24372e;line-height:2}
-header{background:#103b2d;color:white;padding:20px;text-align:center}
-header h2{color:#d8bd75;margin:0}
-nav{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin-top:15px}
-nav a{color:white;text-decoration:none}
-button{padding:8px 14px;border:0;border-radius:7px;cursor:pointer;margin:3px}
-.languages{margin-top:12px}
-.languages button{background:#d8bd75;color:#163426}
-.languages button.active{background:white}
-.hero{background:linear-gradient(120deg,#075b43,#102b24);color:white;text-align:center;padding:65px 15px}
-.hero h1{font-size:30px}
-.btn{display:inline-block;background:#d8bd75;color:#163426;padding:10px 22px;text-decoration:none;border-radius:8px;font-weight:bold}
-.wrap{max-width:1050px;margin:35px auto;padding:15px}
-.section-title{text-align:center;color:#075b43}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{background:white;padding:20px;border-radius:12px;border:1px solid #e0e9e2}
-.card h3{color:#075b43}
-.icon{font-size:30px}
-.note{background:#fff6df;padding:15px;border-right:4px solid #c9a44c}
-.muted{color:#65766c;font-size:14px}
-footer{background:#102b24;color:white;text-align:center;padding:25px;margin-top:40px}
-.whatsapp{position:fixed;bottom:18px;left:15px;background:#20bd65;color:white;padding:12px 18px;border-radius:30px;text-decoration:none;font-weight:bold}
-@media(max-width:600px){.hero h1{font-size:23px}}
+body{
+margin:0;
+font-family:Tahoma,Arial,sans-serif;
+background:#f5f7f3;
+color:#26382e;
+line-height:1.9
+}
+header{
+background:#123d2b;
+color:white;
+text-align:center;
+padding:25px 10px
+}
+.logo{
+width:75px;height:75px;
+border:3px solid #d9b75b;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+margin:auto;
+font-size:40px;
+color:#e5c76d
+}
+header h1{color:#e5c76d;margin:8px}
+header h2{font-size:17px}
+nav{
+background:#205b3d;
+text-align:center;
+padding:12px;
+position:sticky;
+top:0;
+z-index:10
+}
+nav a{
+color:white;
+text-decoration:none;
+margin:7px;
+font-size:13px
+}
+.hero{
+background:linear-gradient(#123d2bcc,#123d2bcc),
+url('https://images.unsplash.com/photo-1562774053-701939374585?w=1400') center/cover;
+color:white;
+text-align:center;
+padding:85px 15px
+}
+.hero h2{color:#f1d47b;font-size:28px}
+.btn{
+display:inline-block;
+background:#d9b75b;
+color:#123d2b;
+padding:10px 22px;
+text-decoration:none;
+border-radius:7px;
+margin:8px
+}
+.container{
+max-width:1100px;
+margin:35px auto;
+padding:15px
+}
+.section{
+text-align:center;
+color:#17613e;
+margin-bottom:25px
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:18px
+}
+.card{
+background:white;
+border-radius:12px;
+padding:18px;
+text-align:center;
+box-shadow:0 3px 12px #0001
+}
+.card img{
+width:100%;
+height:180px;
+object-fit:cover;
+border-radius:9px
+}
+.card h3{color:#17613e}
+.note{
+background:#fff5d9;
+border-right:5px solid #d9b75b;
+padding:18px;
+margin:20px 0
+}
+input,select,textarea{
+width:100%;
+padding:12px;
+margin:8px 0;
+border:1px solid #ccd5ca;
+border-radius:6px;
+font-family:inherit
+}
+button{
+background:#17613e;
+color:white;
+border:0;
+padding:12px 25px;
+border-radius:6px;
+font-family:inherit;
+cursor:pointer
+}
+footer{
+background:#123d2b;
+color:white;
+text-align:center;
+padding:30px
+}
+footer h3{color:#e5c76d}
 </style>
 </head>
+
 <body>
+
 <header>
-<h2>جامعة المدينة الإسلامية العالمية</h2>
-<div>AL-MADINA INTERNATIONAL ISLAMIC UNIVERSITY</div>
-<div class="languages">
-<button class="active" onclick="setLang('ps')">پښتو</button>
-<button onclick="setLang('ar')">العربية</button>
-<button onclick="setLang('fa')">فارسی</button>
-</div>
-<nav id="nav"></nav>
+<div class="logo">م</div>
+<h1>المدینه نړیوال اسلامي پوهنتون</h1>
+<h2>AL-MADINA INTERNATIONAL ISLAMIC UNIVERSITY</h2>
+<p>کندهار – افغانستان</p>
 </header>
-<main>
-<div class="hero" id="home">
-<h1 id="heroTitle"></h1>
-<p id="heroText"></p>
-<a href="#faculties" class="btn" id="heroButton"></a>
-</div>
-<section class="wrap" id="about">
-<h2 class="section-title" id="aboutTitle"></h2>
-<p id="aboutText"></p>
-<p class="note" id="notice"></p>
+
+<nav>
+<a href="#home">کورپاڼه</a>
+<a href="#about">زموږ په اړه</a>
+<a href="#faculties">پوهنځي</a>
+<a href="#teachers">استادان</a>
+<a href="#library">کتابتون</a>
+<a href="#admission">داخله</a>
+<a href="#contact">اړیکې</a>
+</nav>
+
+<section class="hero" id="home">
+<h2>علم، اخلاق او روښانه راتلونکی</h2>
+<p>
+د اسلامي علومو، عصري زده‌کړو،
+څېړنې او علمي پرمختګ مرکز
+</p>
+<a class="btn" href="#faculties">زموږ پوهنځي</a>
+<a class="btn" href="#admission">د داخلې معلومات</a>
 </section>
-<section class="wrap" id="faculties">
-<h2 class="section-title" id="facTitle"></h2>
-<div class="grid" id="facultyGrid"></div>
-</section>
-<section class="wrap" id="study">
-<h2 class="section-title" id="studyTitle"></h2>
-<div class="grid" id="studyGrid"></div>
-</section>
-<section class="wrap" id="register">
-<h2 class="section-title" id="regTitle"></h2>
+
+<section class="container" id="about">
+<h2 class="section">زموږ په اړه</h2>
 <div class="card">
-<p id="regText"></p>
-<p class="muted" id="regNote"></p>
+<p>
+المدینه نړیوال اسلامي پوهنتون د اسلامي ارزښتونو،
+معیاري زده‌کړو، علمي څېړنو او اخلاقي روزنې
+د پراختیا لپاره یو علمي بنسټ دی.
+</p>
+<p>
+زموږ موخه د داسې علمي نسل روزل دي
+چې دین، علم او ټولنې ته خدمت وکړي.
+</p>
 </div>
 </section>
-<section class="wrap" id="contact">
-<h2 class="section-title" id="contactTitle"></h2>
+
+<section class="container" id="faculties">
+<h2 class="section">زموږ پوهنځي</h2>
+<div class="grid">
+
 <div class="card">
-<p id="contactText"></p>
-<p id="contactNote"></p>
-<a class="btn" href="https://wa.me/93704975296">WhatsApp</a>
+<h3>د قرآن کریم پوهنځی</h3>
+<p>حفظ، تجوید، قرائت او تفسیر</p>
+</div>
+
+<div class="card">
+<h3>د شرعیاتو پوهنځی</h3>
+<p>فقه، حدیث، عقیده او اسلامي علوم</p>
+</div>
+
+<div class="card">
+<h3>د عربي ژبې پوهنځی</h3>
+<p>صرف، نحو او عربي ادبیات</p>
+</div>
+
+<div class="card">
+<h3>د کمپیوټر پوهنځی</h3>
+<p>معلوماتي ټکنالوژي او پروګرامنګ</p>
+</div>
+
+<div class="card">
+<h3>د ساینس پوهنځی</h3>
+<p>ریاضي، فزیک، کیمیا او بیولوژي</p>
+</div>
+
+<div class="card">
+<h3>د ښوونې او روزنې پوهنځی</h3>
+<p>ښوونه، تدریس او تعلیمي مدیریت</p>
+</div>
+
 </div>
 </section>
-</main>
+
+<section class="container" id="teachers">
+<h2 class="section">استادان او د تدریس نظام</h2>
+
+<div class="grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=700" alt="نارینه استاد">
+<h3>نارینه استادان</h3>
+<p>نارینه زده‌کوونکو ته د نارینه استادانو لخوا تدریس.</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=700" alt="ښځینه استاد">
+<h3>ښځینه استادانې</h3>
+<p>ښځینه زده‌کوونکو ته د ښځینه استادانو لخوا تدریس.</p>
+</div>
+
+</div>
+
+<div class="note">
+<h3>د ښځینه زده‌کوونکو ځانګړی تعلیمي نظام</h3>
+<p>
+ښځینه زده‌کوونکو ته به د ښځینه استادانو لخوا
+تدریس ورکول کېږي. د هغوی لپاره به ځانګړي
+ټولګي، تدریسي چاپېریال او اداري مدیریت وي.
+</p>
+<p>
+نارینه زده‌کوونکو ته به نارینه استادان تدریس کوي.
+</p>
+</div>
+</section>
+
+<section class="container" id="library">
+<h2 class="section">مرکزي کتابتون</h2>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=900" alt="د پوهنتون کتابتون">
+<h3>د پوهنتون کتابتون</h3>
+<p>
+د قرآن کریم، حدیث، فقه، عربي ژبې،
+ساینس او نورو علمي کتابونو مرکز.
+</p>
+</div>
+</section>
+
+<section class="container" id="admission">
+<h2 class="section">د زده‌کوونکو داخله</h2>
+<div class="card">
+<h3>د نوم‌لیکنې غوښتنلیک</h3>
+<form onsubmit="event.preventDefault();alert('دا یوازې نمونه ده. رسمي ثبت سیستم لا نه دی فعال شوی.');">
+<input type="text" placeholder="د زده‌کوونکي بشپړ نوم" required>
+<input type="text" placeholder="د پلار نوم" required>
+<input type="email" placeholder="ایمیل">
+<input type="tel" placeholder="د اړیکې شمېره">
+<select required>
+<option value="">جنسیت انتخاب کړئ</option>
+<option>نارینه</option>
+<option>ښځینه</option>
+</select>
+<select required>
+<option value="">پوهنځی انتخاب کړئ</option>
+<option>د قرآن کریم پوهنځی</option>
+<option>د شرعیاتو پوهنځی</option>
+<option>د عربي ژبې پوهنځی</option>
+<option>د کمپیوټر پوهنځی</option>
+<option>د ساینس پوهنځی</option>
+<option>د ښوونې او روزنې پوهنځی</option>
+</select>
+<textarea placeholder="نور معلومات"></textarea>
+<button type="submit">غوښتنلیک ثبتول</button>
+</form>
+</div>
+</section>
+
+<section class="container" id="contact">
+<h2 class="section">اړیکې</h2>
+<div class="card">
+<h3>المدینه نړیوال اسلامي پوهنتون</h3>
+<p>کندهار – افغانستان</p>
+<p>رسمي ایمیل او د اړیکې شمېره به وروسته اضافه شي.</p>
+</div>
+</section>
+
 <footer>
-<strong>AL-MADINA INTERNATIONAL ISLAMIC UNIVERSITY</strong>
-<br><span id="motto"></span>
-<br><small id="footerNote"></small>
+<h3>المدینه نړیوال اسلامي پوهنتون</h3>
+<p>AL-MADINA INTERNATIONAL ISLAMIC UNIVERSITY</p>
+<p>علم، اخلاق او روښانه راتلونکی</p>
+<p>© 2026 ټول حقوق خوندي دي</p>
 </footer>
-<a class="whatsapp" href="https://wa.me/93704975296" target="_blank" rel="noopener">WhatsApp</a>
-<script>
-const data={
-ps:{
-dir:"rtl",
-nav:["کورپاڼه","د جامعې په اړه","پوهنځي","زده‌کړې","نوم‌لیکنه","اړیکې"],
-hero:"د علم، ایمان او اخلاقو په رڼا کې",
-heroText:"د اسلامي زده‌کړو لپاره یو انلاین تعلیمي نوښت؛ د قرآن، حدیث، فقهې، عقیدې او عربي ژبې زده‌کړې.",
-heroButton:"پوهنځي وګورئ",
-aboutTitle:"د جامعې په اړه",
-aboutText:"المدینه د انلاین اسلامي زده‌کړو یوه تعلیمي پروژه ده. زموږ موخه د باکیفیته تدریس، منظمې ارزونې او ښو علمي اخلاقو ملاتړ دی.",
-notice:"مهم وضاحت: دا د یوې نوې تعلیمي پروژې وېب‌پاڼه ده. رسمي اعتبار او تحصیلي اسناد د قانوني ثبت او اړوندو اجازو تابع دي.",
-facTitle:"پوهنځي او څانګې",
-faculties:[
-["📖","قرآن کریم او تجوید","د تلاوت، حفظ او تجوید زده‌کړې."],
-["📚","حدیث او فقه","د حدیثو پېژندنه او د فقهې بنسټیز درسونه."],
-["☪","عقیده او اسلامي تاریخ","د اسلامي عقیدې او تاریخ زده‌کړې."],
-["✒","عربي ژبه","د عربي لوستل، لیکل، خبرې او ګرامر."]
-],
-studyTitle:"د زده‌کړو تګلاره",
-study:[
-["ژبې","عربي، پښتو او فارسي."],
-["ارزونه","د درسونو بیاکتنه، پوښتنې او ازموینې."],
-["استادان","د وړتیاوو او اسنادو له ارزونې وروسته د استادانو ټاکنه."]
-],
-regTitle:"د زده‌کوونکو نوم‌لیکنه",
-regText:"د نوم‌لیکنې شرایط او وخت به د ادارې له رسمي اعلان سره خپاره شي.",
-regNote:"دا پاڼه اوس معلوماتي ده؛ د نوم‌لیکنې فورمه لا فعاله نه ده.",
-contactTitle:"اړیکې",
-contactText:"مرکزي دفتر: کندهار، افغانستان",
-contactNote:"د معلوماتو لپاره زموږ له ادارې سره په WhatsApp اړیکه ونیسئ.",
-motto:"علم، ایمان او اخلاق",
-footerNote:"د تعلیمي پروژې لومړنۍ ویب‌پاڼه"
-},
-ar:{
-dir:"rtl",
-nav:["الرئيسية","عن الجامعة","الكليات","الدراسة","التسجيل","اتصل بنا"],
-hero:"في نور العلم والإيمان والأخلاق",
-heroText:"مبادرة تعليمية عبر الإنترنت لدراسة القرآن والحديث والفقه والعقيدة واللغة العربية.",
-heroButton:"استعراض الكليات",
-aboutTitle:"عن الجامعة",
-aboutText:"المدينة مشروع تعليمي إلكتروني يهدف إلى توفير التعليم الإسلامي مع التركيز على جودة التدريس والتقييم والأخلاق العلمية.",
-notice:"تنبيه: هذه صفحة تعريفية بمشروع تعليمي جديد. الاعتماد الرسمي والمؤهلات الأكاديمية يخضعان للتسجيل القانوني والتصاريح اللازمة.",
-facTitle:"الكليات والأقسام",
-faculties:[
-["📖","القرآن الكريم والتجويد","تعلم التلاوة والحفظ وأحكام التجويد."],
-["📚","الحديث والفقه","مبادئ الحديث والدروس الأساسية في الفقه."],
-["☪","العقيدة والتاريخ الإسلامي","دراسة العقيدة والتاريخ الإسلامي."],
-["✒","اللغة العربية","القراءة والكتابة والمحادثة والقواعد."]
-],
-studyTitle:"نظام الدراسة",
-study:[
-["اللغات","العربية والبشتوية والفارسية."],
-["التقييم","مراجعة الدروس والأسئلة والاختبارات."],
-["المعلمون","اختيار المعلمين بعد التحقق من المؤهلات."]
-],
-regTitle:"تسجيل الطلاب",
-regText:"سيتم الإعلان عن شروط ومواعيد التسجيل من خلال الإدارة.",
-regNote:"هذه صفحة تعريفية فقط؛ استمارة التسجيل غير مفعلة حالياً.",
-contactTitle:"اتصل بنا",
-contactText:"المكتب الرئيسي: قندهار، أفغانستان",
-contactNote:"للمعلومات يرجى التواصل مع الإدارة عبر واتساب.",
-motto:"العلم والإيمان والأخلاق",
-footerNote:"النسخة الأولى من موقع المشروع التعليمي"
-},
-fa:{
-dir:"rtl",
-nav:["صفحه اصلی","درباره دانشگاه","دانشکده‌ها","آموزش","ثبت‌نام","تماس با ما"],
-hero:"در پرتو دانش، ایمان و اخلاق",
-heroText:"یک ابتکار آموزشی آنلاین برای آموزش قرآن، حدیث، فقه، عقیده و زبان عربی.",
-heroButton:"مشاهده دانشکده‌ها",
-aboutTitle:"درباره مجموعه",
-aboutText:"المدینه یک طرح آموزشی آنلاین برای آموزش علوم اسلامی است که بر کیفیت تدریس، ارزیابی منظم و اخلاق علمی تمرکز دارد.",
-notice:"توضیح: این صفحه معرفی یک پروژه آموزشی جدید است. اعتبار رسمی و مدارک تحصیلی تابع ثبت قانونی و دریافت مجوزهای لازم است.",
-facTitle:"دانشکده‌ها و بخش‌ها",
-faculties:[
-["📖","قرآن کریم و تجوید","آموزش تلاوت، حفظ و قواعد تجوید."],
-["📚","حدیث و فقه","آشنایی با حدیث و درس‌های پایه فقه."],
-["☪","عقیده و تاریخ اسلام","آموزش عقیده و تاریخ اسلامی."],
-["✒","زبان عربی","خواندن، نوشتن، مکالمه و دستور زبان عربی."]
-],
-studyTitle:"روش آموزش",
-study:[
-["زبان‌ها","عربی، پشتو و فارسی."],
-["ارزیابی","مرور درس‌ها، پرسش و آزمون."],
-["استادان","انتخاب استادان پس از بررسی صلاحیت."]
-],
-regTitle:"ثبت‌نام دانشجویان",
-regText:"شرایط و زمان ثبت‌نام از سوی اداره اعلام خواهد شد.",
-regNote:"این صفحه فعلاً اطلاع‌رسانی است و فرم ثبت‌نام فعال نیست.",
-contactTitle:"تماس با ما",
-contactText:"دفتر مرکزی: قندهار، افغانستان",
-contactNote:"برای اطلاعات بیشتر از طریق واتساپ با اداره تماس بگیرید.",
-motto:"دانش، ایمان و اخلاق",
-footerNote:"نسخه نخست وب‌سایت پروژه آموزشی"
-}
-};
-function setLang(lang){
-const d=data[lang];
-document.documentElement.lang=lang;
-document.documentElement.dir=d.dir;
-const links=["#home","#about","#faculties","#study","#register","#contact"];
-document.getElementById("nav").innerHTML=d.nav.map((n,i)=>`<a href="${links[i]}">${n}</a>`).join("");
-const ids=["heroTitle","heroText","heroButton","aboutTitle","aboutText","notice","facTitle","studyTitle","regTitle","regText","regNote","contactTitle","contactText","contactNote","motto","footerNote"];
-const keys=["hero","heroText","heroButton","aboutTitle","aboutText","notice","facTitle","studyTitle","regTitle","regText","regNote","contactTitle","contactText","contactNote","motto","footerNote"];
-ids.forEach((id,i)=>document.getElementById(id).textContent=d[keys[i]]);
-document.getElementById("facultyGrid").innerHTML=d.faculties.map(x=>`<article class="card"><div class="icon">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></article>`).join("");
-document.getElementById("studyGrid").innerHTML=d.study.map(x=>`<article class="card"><h3>${x[0]}</h3><p>${x[1]}</p></article>`).join("");
-document.querySelectorAll(".languages button").forEach(b=>b.classList.toggle("active",b.getAttribute("onclick").includes("'"+lang+"'")));
-}
-setLang("ps");
-</script>
+
 </body>
 </html>
