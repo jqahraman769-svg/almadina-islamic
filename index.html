@@ -3,299 +3,387 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="المدینه نړیوال اسلامي پوهنتون">
+<meta name="description" content="المدینه نړیوال اسلامي پوهنتون - کندهار افغانستان">
 <title>المدینه نړیوال اسلامي پوهنتون</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-*{box-sizing:border-box}
+:root{
+ --green:#075b3b;
+ --dark:#06452f;
+ --gold:#c49a32;
+ --light:#f5f7f3;
+ --white:#fff;
+}
+*{box-sizing:border-box;scroll-behavior:smooth}
 body{
-margin:0;
-font-family:Tahoma,Arial,sans-serif;
-background:#f5f7f3;
-color:#26382e;
-line-height:1.9
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ background:var(--light);
+ color:#26382e;
+ line-height:1.9;
 }
 header{
-background:#123d2b;
-color:white;
-text-align:center;
-padding:25px 10px
+ background:linear-gradient(120deg,var(--dark),var(--green));
+ color:white;
+ text-align:center;
+ padding:35px 15px;
 }
 .logo{
-width:75px;height:75px;
-border:3px solid #d9b75b;
-border-radius:50%;
-display:flex;
-align-items:center;
-justify-content:center;
-margin:auto;
-font-size:40px;
-color:#e5c76d
+ width:85px;height:85px;
+ border:3px solid var(--gold);
+ border-radius:50%;
+ display:flex;align-items:center;
+ justify-content:center;
+ margin:auto auto 12px;
+ font-size:38px;color:#f3d77a;
 }
-header h1{color:#e5c76d;margin:8px}
-header h2{font-size:17px}
+header h1{margin:5px;color:#f3d77a;font-size:27px}
+header p{margin:5px}
 nav{
-background:#205b3d;
-text-align:center;
-padding:12px;
-position:sticky;
-top:0;
-z-index:10
+ background:#06452f;
+ display:flex;justify-content:center;
+ flex-wrap:wrap;gap:5px;
+ padding:12px;
+ position:sticky;top:0;z-index:10;
 }
 nav a{
-color:white;
-text-decoration:none;
-margin:7px;
-font-size:13px
+ color:white;text-decoration:none;
+ padding:7px 10px;font-size:14px;
 }
+nav a:hover{color:#f3d77a}
 .hero{
-background:linear-gradient(#123d2bcc,#123d2bcc),
-url('https://images.unsplash.com/photo-1562774053-701939374585?w=1400') center/cover;
-color:white;
-text-align:center;
-padding:85px 15px
+ background:linear-gradient(#06452f99,#06452fcc),
+ url("https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1400&q=85") center/cover;
+ color:white;text-align:center;
+ padding:90px 18px;
 }
-.hero h2{color:#f1d47b;font-size:28px}
+.hero h2{font-size:30px;color:#f3d77a}
+.hero p{max-width:700px;margin:15px auto}
 .btn{
-display:inline-block;
-background:#d9b75b;
-color:#123d2b;
-padding:10px 22px;
-text-decoration:none;
-border-radius:7px;
-margin:8px
+ display:inline-block;
+ background:var(--gold);
+ color:#173b2b;
+ padding:10px 22px;
+ border-radius:7px;
+ text-decoration:none;
+ border:0;cursor:pointer;
+ font-weight:bold;
+ margin:5px;
 }
-.container{
-max-width:1100px;
-margin:35px auto;
-padding:15px
+.container{max-width:1100px;margin:35px auto;padding:15px}
+.section-title{
+ text-align:center;color:var(--green);
+ font-size:25px;margin-bottom:25px;
 }
-.section{
-text-align:center;
-color:#17613e;
-margin-bottom:25px
-}
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:18px
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:18px;
 }
 .card{
-background:white;
-border-radius:12px;
-padding:18px;
-text-align:center;
-box-shadow:0 3px 12px #0001
+ background:white;padding:22px;
+ border-radius:12px;
+ box-shadow:0 3px 14px #00000012;
+ border-bottom:3px solid var(--gold);
 }
+.card h3{color:var(--green);margin-top:0}
 .card img{
-width:100%;
-height:180px;
-object-fit:cover;
-border-radius:9px
+ width:100%;height:155px;
+ object-fit:cover;border-radius:8px;
 }
-.card h3{color:#17613e}
-.note{
-background:#fff5d9;
-border-right:5px solid #d9b75b;
-padding:18px;
-margin:20px 0
+form{
+ background:white;padding:22px;
+ border-radius:12px;
+ box-shadow:0 3px 14px #00000012;
+ max-width:700px;margin:auto;
 }
 input,select,textarea{
-width:100%;
-padding:12px;
-margin:8px 0;
-border:1px solid #ccd5ca;
-border-radius:6px;
-font-family:inherit
+ width:100%;padding:12px;
+ margin:7px 0 15px;
+ border:1px solid #ccd5ce;
+ border-radius:7px;
+ font-family:inherit;font-size:15px;
 }
-button{
-background:#17613e;
-color:white;
-border:0;
-padding:12px 25px;
-border-radius:6px;
-font-family:inherit;
-cursor:pointer
+textarea{min-height:100px}
+label{font-weight:bold;color:var(--dark)}
+.notice{
+ background:#fff8e5;
+ border-right:4px solid var(--gold);
+ padding:15px;border-radius:7px;
+}
+.green-box{
+ background:var(--green);color:white;
+ padding:25px;border-radius:12px;
+ text-align:center;
 }
 footer{
-background:#123d2b;
-color:white;
-text-align:center;
-padding:30px
+ background:#063c2a;color:white;
+ text-align:center;padding:25px;
+ margin-top:35px;
 }
-footer h3{color:#e5c76d}
+footer a{color:#f3d77a}
+.small{font-size:13px;color:#64746a}
+#formMessage{font-weight:bold}
+.whatsapp{
+ position:fixed;bottom:18px;left:15px;
+ background:#168b4b;color:white;
+ padding:12px 17px;border-radius:30px;
+ text-decoration:none;z-index:20;
+ box-shadow:0 3px 10px #0004;
+}
+@media(max-width:600px){
+ header h1{font-size:22px}
+ .hero{padding:65px 15px}
+ .hero h2{font-size:24px}
+ nav a{font-size:12px;padding:5px}
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<div class="logo">م</div>
-<h1>المدینه نړیوال اسلامي پوهنتون</h1>
-<h2>AL-MADINA INTERNATIONAL ISLAMIC UNIVERSITY</h2>
-<p>کندهار – افغانستان</p>
+ <div class="logo">م</div>
+ <h1>المدینه نړیوال اسلامي پوهنتون</h1>
+ <p>AL-MADINA INTERNATIONAL ISLAMIC UNIVERSITY</p>
+ <p>کندهار – افغانستان</p>
 </header>
 
 <nav>
-<a href="#home">کورپاڼه</a>
-<a href="#about">زموږ په اړه</a>
-<a href="#faculties">پوهنځي</a>
-<a href="#teachers">استادان</a>
-<a href="#library">کتابتون</a>
-<a href="#admission">داخله</a>
-<a href="#contact">اړیکې</a>
+ <a href="#home">کورپاڼه</a>
+ <a href="#about">زموږ په اړه</a>
+ <a href="#faculties">پوهنځي</a>
+ <a href="#admission">داخله</a>
+ <a href="#library">کتابتون</a>
+ <a href="#scholars">شرعي پوښتنې</a>
+ <a href="#help">مرستې</a>
+ <a href="#contact">اړیکې</a>
 </nav>
 
 <section class="hero" id="home">
-<h2>علم، اخلاق او روښانه راتلونکی</h2>
-<p>
-د اسلامي علومو، عصري زده‌کړو،
-څېړنې او علمي پرمختګ مرکز
-</p>
-<a class="btn" href="#faculties">زموږ پوهنځي</a>
-<a class="btn" href="#admission">د داخلې معلومات</a>
+ <h2>علم، اخلاق او روښانه راتلونکی</h2>
+ <p>
+ د المدینه نړیوال اسلامي پوهنتون موخه د اسلامي علومو،
+ عربي ژبې او ښوونې او روزنې په برخه کې د علمي زده‌کړو
+ او روزنې لپاره مناسب چاپېریال برابرول دي.
+ </p>
+ <a class="btn" href="#admission">د نوم‌لیکنې غوښتنه</a>
+ <a class="btn" href="#faculties">زموږ پوهنځي</a>
 </section>
 
 <section class="container" id="about">
-<h2 class="section">زموږ په اړه</h2>
-<div class="card">
-<p>
-المدینه نړیوال اسلامي پوهنتون د اسلامي ارزښتونو،
-معیاري زده‌کړو، علمي څېړنو او اخلاقي روزنې
-د پراختیا لپاره یو علمي بنسټ دی.
-</p>
-<p>
-زموږ موخه د داسې علمي نسل روزل دي
-چې دین، علم او ټولنې ته خدمت وکړي.
-</p>
-</div>
+ <h2 class="section-title">زموږ په اړه</h2>
+ <div class="card">
+  <p>
+   المدینه نړیوال اسلامي پوهنتون په کندهار، افغانستان کې
+   د اسلامي او تعلیمي زده‌کړو یوه علمي پروژه ده.
+   زموږ تمرکز د قرآن کریم، شرعیاتو، عربي ژبې او ښوونې
+   او روزنې پر برخو دی.
+  </p>
+  <p>
+   د زده‌کوونکو د منلو، اسنادو ارزونې او تعلیمي پروګرامونو
+   په اړه وروستۍ پرېکړې د پوهنتون د ادارې له خوا کېږي.
+  </p>
+ </div>
 </section>
 
 <section class="container" id="faculties">
-<h2 class="section">زموږ پوهنځي</h2>
-<div class="grid">
+ <h2 class="section-title">زموږ پوهنځي</h2>
+ <div class="cards">
 
-<div class="card">
-<h3>د قرآن کریم پوهنځی</h3>
-<p>حفظ، تجوید، قرائت او تفسیر</p>
-</div>
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=700&q=80" alt="قرآن کریم">
+   <h3>۱- د قرآن کریم او علومو پوهنځی</h3>
+   <p>حفظ، تجوید، قرائت او تفسیر.</p>
+  </div>
 
-<div class="card">
-<h3>د شرعیاتو پوهنځی</h3>
-<p>فقه، حدیث، عقیده او اسلامي علوم</p>
-</div>
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1585036156171-384164a8c675?auto=format&fit=crop&w=700&q=80" alt="اسلامي کتابونه">
+   <h3>۲- د شرعیاتو پوهنځی</h3>
+   <p>فقه، حدیث او اصول فقه.</p>
+  </div>
 
-<div class="card">
-<h3>د عربي ژبې پوهنځی</h3>
-<p>صرف، نحو او عربي ادبیات</p>
-</div>
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=700&q=80" alt="کتاب او لیکنه">
+   <h3>۳- د عربي ژبې پوهنځی</h3>
+   <p>صرف، نحو، بلاغت او ادبیات.</p>
+  </div>
 
-<div class="card">
-<h3>د کمپیوټر پوهنځی</h3>
-<p>معلوماتي ټکنالوژي او پروګرامنګ</p>
-</div>
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=700&q=80" alt="ښوونه او روزنه">
+   <h3>۴- د ښوونې او روزنې پوهنځی</h3>
+   <p>تعلیمي اصول، تدریس او روزنه.</p>
+  </div>
 
-<div class="card">
-<h3>د ساینس پوهنځی</h3>
-<p>ریاضي، فزیک، کیمیا او بیولوژي</p>
-</div>
-
-<div class="card">
-<h3>د ښوونې او روزنې پوهنځی</h3>
-<p>ښوونه، تدریس او تعلیمي مدیریت</p>
-</div>
-
-</div>
-</section>
-
-<section class="container" id="teachers">
-<h2 class="section">استادان او د تدریس نظام</h2>
-
-<div class="grid">
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=700" alt="نارینه استاد">
-<h3>نارینه استادان</h3>
-<p>نارینه زده‌کوونکو ته د نارینه استادانو لخوا تدریس.</p>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=700" alt="ښځینه استاد">
-<h3>ښځینه استادانې</h3>
-<p>ښځینه زده‌کوونکو ته د ښځینه استادانو لخوا تدریس.</p>
-</div>
-
-</div>
-
-<div class="note">
-<h3>د ښځینه زده‌کوونکو ځانګړی تعلیمي نظام</h3>
-<p>
-ښځینه زده‌کوونکو ته به د ښځینه استادانو لخوا
-تدریس ورکول کېږي. د هغوی لپاره به ځانګړي
-ټولګي، تدریسي چاپېریال او اداري مدیریت وي.
-</p>
-<p>
-نارینه زده‌کوونکو ته به نارینه استادان تدریس کوي.
-</p>
-</div>
-</section>
-
-<section class="container" id="library">
-<h2 class="section">مرکزي کتابتون</h2>
-<div class="card">
-<img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=900" alt="د پوهنتون کتابتون">
-<h3>د پوهنتون کتابتون</h3>
-<p>
-د قرآن کریم، حدیث، فقه، عربي ژبې،
-ساینس او نورو علمي کتابونو مرکز.
-</p>
-</div>
+ </div>
 </section>
 
 <section class="container" id="admission">
-<h2 class="section">د زده‌کوونکو داخله</h2>
-<div class="card">
-<h3>د نوم‌لیکنې غوښتنلیک</h3>
-<form onsubmit="event.preventDefault();alert('دا یوازې نمونه ده. رسمي ثبت سیستم لا نه دی فعال شوی.');">
-<input type="text" placeholder="د زده‌کوونکي بشپړ نوم" required>
-<input type="text" placeholder="د پلار نوم" required>
-<input type="email" placeholder="ایمیل">
-<input type="tel" placeholder="د اړیکې شمېره">
-<select required>
-<option value="">جنسیت انتخاب کړئ</option>
-<option>نارینه</option>
-<option>ښځینه</option>
-</select>
-<select required>
-<option value="">پوهنځی انتخاب کړئ</option>
-<option>د قرآن کریم پوهنځی</option>
-<option>د شرعیاتو پوهنځی</option>
-<option>د عربي ژبې پوهنځی</option>
-<option>د کمپیوټر پوهنځی</option>
-<option>د ساینس پوهنځی</option>
-<option>د ښوونې او روزنې پوهنځی</option>
-</select>
-<textarea placeholder="نور معلومات"></textarea>
-<button type="submit">غوښتنلیک ثبتول</button>
-</form>
-</div>
+ <h2 class="section-title">د زده‌کوونکو آنلاین نوم‌لیکنه</h2>
+ <form id="admissionForm">
+  <label>بشپړ نوم</label>
+  <input name="full_name" required placeholder="خپل بشپړ نوم ولیکئ">
+
+  <label>د اړیکې شمېره</label>
+  <input name="phone" required placeholder="د موبایل شمېره">
+
+  <label>برېښنالیک (اختیاري)</label>
+  <input name="email" type="email" placeholder="Email">
+
+  <label>غوښتل شوی پوهنځی</label>
+  <select name="faculty" required>
+   <option value="">پوهنځی انتخاب کړئ</option>
+   <option>د قرآن کریم او علومو پوهنځی</option>
+   <option>د شرعیاتو پوهنځی</option>
+   <option>د عربي ژبې پوهنځی</option>
+   <option>د ښوونې او روزنې پوهنځی</option>
+  </select>
+
+  <label>نور معلومات</label>
+  <textarea name="message" placeholder="خپل تعلیمي معلومات او غوښتنه ولیکئ"></textarea>
+
+  <button class="btn" type="submit">د داخلې غوښتنه ولېږئ</button>
+  <p id="formMessage" aria-live="polite"></p>
+  <p class="small">
+   ستاسې معلومات د داخلې د غوښتنې لپاره کارول کېږي.
+   د اسنادو وروستۍ ارزونه د ادارې له خوا ترسره کېږي.
+  </p>
+ </form>
+</section>
+
+<section class="container" id="library">
+ <h2 class="section-title">د پوهنتون کتابتون</h2>
+ <div class="card">
+  <h3>علمي او اسلامي کتابونه</h3>
+  <p>
+   د پوهنتون کتابتون د زده‌کوونکو لپاره د علمي او اسلامي
+   کتابونو د مطالعې او ترلاسه کولو برخه ده.
+  </p>
+  <div class="notice">
+   نوي زده‌کوونکي دوه ځله آزمایښتي لاسرسی ترلاسه کوي.
+   له دې وروسته د کتابتون د کارولو لپاره د ادارې ځانګړې
+   اجازه اړینه ده. کتابتون عامو خلکو ته بې‌قیده وړیا لاسرسی نه لري.
+  </div>
+  <a class="btn" href="https://wa.me/93704975296?text=السلام%20علیکم،%20د%20کتاب%20غوښتنه%20لرم" target="_blank">
+   د کتاب غوښتنه
+  </a>
+ </div>
+</section>
+
+<section class="container" id="scholars">
+ <h2 class="section-title">د علماوو شرعي پوښتنې او ځوابونه</h2>
+ <div class="card">
+  <p>
+   زده‌کوونکي کولای شي خپلې شرعي پوښتنې د پوهنتون له
+   علمي ادارې سره شریکې کړي. پوښتنې به د اړوندو
+   وړ او باصلاحیته علماوو د ارزونې لپاره وړاندې کېږي.
+  </p>
+  <p class="notice">
+   دا وېب‌سایټ پخپله فتوا نه صادروي؛ شرعي ځوابونه
+   باید د وړ علماوو له خوا وڅېړل او تأیید شي.
+  </p>
+  <a class="btn" href="https://wa.me/93704975296?text=السلام%20علیکم،%20شرعي%20پوښتنه%20لرم" target="_blank">
+   شرعي پوښتنه واستوئ
+  </a>
+ </div>
+</section>
+
+<section class="container" id="help">
+ <h2 class="section-title">د زده‌کوونکو مرستې</h2>
+ <div class="cards">
+
+  <div class="card">
+   <h3>د زده‌کوونکو مرسته</h3>
+   <p>د زده‌کړو او نوم‌لیکنې اړوند لارښوونې.</p>
+   <a class="btn" href="https://wa.me/93704975296?text=د%20زده‌کوونکو%20مرسته%20غواړم" target="_blank">غوښتنه</a>
+  </div>
+
+  <div class="card">
+   <h3>مالي مرسته</h3>
+   <p>د مالي مرستې غوښتنه او د شرایطو په اړه معلومات.</p>
+   <a class="btn" href="https://wa.me/93704975296?text=د%20مالي%20مرستې%20غوښتنه%20لرم" target="_blank">غوښتنه</a>
+  </div>
+
+  <div class="card">
+   <h3>د کتابونو غوښتنه</h3>
+   <p>د کتابونو او درسي موادو په اړه غوښتنه.</p>
+   <a class="btn" href="https://wa.me/93704975296?text=د%20کتابونو%20غوښتنه%20لرم" target="_blank">غوښتنه</a>
+  </div>
+
+  <div class="card">
+   <h3>عمومي مرسته</h3>
+   <p>د نورو پوښتنو او ستونزو لپاره له ادارې سره اړیکه.</p>
+   <a class="btn" href="https://wa.me/93704975296?text=عمومي%20مرسته%20غواړم" target="_blank">اړیکه</a>
+  </div>
+
+ </div>
 </section>
 
 <section class="container" id="contact">
-<h2 class="section">اړیکې</h2>
-<div class="card">
-<h3>المدینه نړیوال اسلامي پوهنتون</h3>
-<p>کندهار – افغانستان</p>
-<p>رسمي ایمیل او د اړیکې شمېره به وروسته اضافه شي.</p>
-</div>
+ <div class="green-box">
+  <h2>له موږ سره اړیکه</h2>
+  <p>المدینه نړیوال اسلامي پوهنتون</p>
+  <p>کندهار – افغانستان</p>
+  <p>د اړیکې شمېره: +93 704 975 296</p>
+  <a class="btn" href="https://wa.me/93704975296" target="_blank">WhatsApp</a>
+ </div>
 </section>
 
 <footer>
-<h3>المدینه نړیوال اسلامي پوهنتون</h3>
-<p>AL-MADINA INTERNATIONAL ISLAMIC UNIVERSITY</p>
-<p>علم، اخلاق او روښانه راتلونکی</p>
-<p>© 2026 ټول حقوق خوندي دي</p>
+ <h3>المدینه نړیوال اسلامي پوهنتون</h3>
+ <p>علم، اخلاق او خدمت</p>
+ <p>© 2026 ټول حقوق خوندي دي.</p>
+ <p><a href="#home">د پاڼې سر ته تګ</a></p>
 </footer>
+
+<a class="whatsapp" href="https://wa.me/93704975296" target="_blank">WhatsApp</a>
+
+<script>
+// د پوهنتون د Supabase عامه اتصال
+const SUPABASE_URL = "https://ymqzqsssfvprmpziqzsd.supabase.co";
+const SUPABASE_KEY = "sb_publishable_SeBPzAvgiOKF8hwVzNJ6lA_Z6ZGREI3";
+
+const db = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
+
+const admissionForm = document.getElementById("admissionForm");
+const formMessage = document.getElementById("formMessage");
+
+admissionForm.addEventListener("submit", async function(event){
+ event.preventDefault();
+
+ const data = new FormData(admissionForm);
+
+ const student = {
+  full_name: data.get("full_name").trim(),
+  phone: data.get("phone").trim(),
+  email: data.get("email").trim() || null,
+  faculty: data.get("faculty"),
+  message: data.get("message").trim()
+ };
+
+ formMessage.textContent = "غوښتنه لېږل کېږي...";
+
+ const { error } = await db
+  .from("amiu_admissions")
+  .insert([student]);
+
+ if(error){
+  console.error(error);
+  formMessage.textContent =
+   "غوښتنه ثبت نه شوه. د ډیټابېس اجازه‌لیکونه او اتصال باید وکتل شي.";
+  return;
+ }
+
+ formMessage.textContent =
+  "ستاسې د داخلې غوښتنه په بریالیتوب ثبت شوه. مننه!";
+ admissionForm.reset();
+});
+</script>
 
 </body>
 </html>
